@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: LLM Service
+  version: 1.0.0
+servers:
+  - url: /llm/v1
+paths:
+  /interpret:
+    post:
+      summary: Interpret user question
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [airport, text]
+              properties:
+                airport: { type: string, enum: [DXB, LHR, CDG, SIN, HKG, AMS] }
+                text: { type: string }
+      responses:
+        '200':
+          description: Intent and constraints
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  intent: { type: string }
+                  constraints: { type: object, additionalProperties: true }

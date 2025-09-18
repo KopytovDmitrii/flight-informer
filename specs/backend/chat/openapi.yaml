@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: Chat Service
+  version: 1.0.0
+servers:
+  - url: /chat/v1
+paths:
+  /chats:
+    get:
+      summary: List user chats
+      responses:
+        '200':
+          description: Chats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Chat' }
+    post:
+      summary: Create chat
+      responses:
+        '201': { description: Created, headers: { Location: { schema: { type: string } } } }
+  /chats/{chatId}/messages:
+    get:
+      summary: List messages
+      parameters:
+        - in: path
+          name: chatId
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Messages
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Message' }
+    post:
+      summary: Send message
+      parameters:
+        - in: path
+          name: chatId
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+      responses:
+        '202': { description: Accepted }
+components:
+  schemas:
+    Chat:
+      type: object
+      properties:
+        id: { type: string }
+        createdAt: { type: string, format: date-time }
+        airport: { type: string, enum: [DXB, LHR, CDG, SIN, HKG, AMS] }
+    Message:
+      type: object
+      properties:
+        id: { type: string }
+        role: { type: string, enum: [user, assistant, system] }
+        text: { type: string }
+        createdAt: { type: string, format: date-time }
+    SendMessageRequest:
+      type: object
+      required: [airport, text]
+      properties:
+        airport: { type: string, enum: [DXB, LHR, CDG, SIN, HKG, AMS] }
+        text: { type: string, minLength: 1 }
+security:
+  - bearerAuth: []

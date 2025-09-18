@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Schedule Service
+  version: 1.0.0
+servers:
+  - url: /schedule/v1
+paths:
+  /airports/{code}/arrivals/countries:
+    get:
+      summary: Countries of arrivals for airport
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema: { type: string, enum: [DXB, LHR, CDG, SIN, HKG, AMS] }
+        - in: query
+          name: sinceHours
+          required: false
+          schema: { type: integer, minimum: 1, default: 24 }
+      responses:
+        '200':
+          description: Countries with counts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        country: { type: string }
+                        count: { type: integer }
+  /airports/{code}/destinations/cities:
+    get:
+      summary: Destinations by city (carrier optional)
+      parameters:
+        - in: path
+          name: code
+          required: true
+          schema: { type: string, enum: [DXB, LHR, CDG, SIN, HKG, AMS] }
+        - in: query
+          name: carrier
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: Cities
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        city: { type: string }
+                        country: { type: string }
+                        flights: { type: integer }

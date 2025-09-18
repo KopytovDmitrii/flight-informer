@@ -1,0 +1,1 @@
+export { ChatListPage as ChatList } from '../components/pages/ChatListPage';

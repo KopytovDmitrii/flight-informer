@@ -1,0 +1,22 @@
+.inputArea {
+  padding: 1rem;
+  border-top: 1px solid #eee;
+  
+}
+
+.inputControls {
+  display: flex;
+  align-items: center;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.hintText {
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 0.5rem;
+}

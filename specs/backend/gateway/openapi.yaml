@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: API Gateway (BFF)
+  version: 1.0.0
+servers:
+  - url: /api/v1
+paths:
+  /me:
+    get:
+      summary: Get current user
+      responses:
+        '200': { description: Profile }
+  /chats:
+    get:
+      summary: Proxy to Chat list
+      responses:
+        '200': { description: Chats }
+    post:
+      summary: Proxy create chat
+      responses:
+        '201': { description: Created }
+  /chats/{chatId}/messages:
+    get:
+      summary: Proxy get messages
+      parameters:
+        - in: path
+          name: chatId
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Messages }
+    post:
+      summary: Proxy send message (publish to RabbitMQ)
+      parameters:
+        - in: path
+          name: chatId
+          required: true
+          schema: { type: string }
+      responses:
+        '202': { description: Accepted }

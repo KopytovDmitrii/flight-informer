@@ -1,0 +1,1 @@
+export { ChatPage as Chat } from '../components/templates/ChatPage';

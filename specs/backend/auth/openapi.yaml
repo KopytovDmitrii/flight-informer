@@ -1,0 +1,60 @@
+openapi: 3.0.3
+info:
+  title: Auth Service (Google OAuth2/OIDC)
+  version: 1.0.0
+servers:
+  - url: /auth/v1
+paths:
+  /login:
+    get:
+      summary: Redirect to Google OAuth2 consent screen
+      responses:
+        '302': { description: Redirect to Google }
+  /callback:
+    get:
+      summary: OAuth2 callback from Google
+      parameters:
+        - in: query
+          name: code
+          required: true
+          schema: { type: string }
+        - in: query
+          name: state
+          required: true
+          schema: { type: string }
+      responses:
+        '302': { description: Redirect to frontend with session established }
+  /logout:
+    post:
+      summary: Logout (invalidate session)
+      responses:
+        '204': { description: No Content }
+  /me:
+    get:
+      summary: Current user profile
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string }
+                  email: { type: string, format: email }
+                  name: { type: string }
+                  picture: { type: string, format: uri }
+components:
+  securitySchemes:
+    googleOAuth:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://accounts.google.com/o/oauth2/v2/auth
+          tokenUrl: https://oauth2.googleapis.com/token
+          scopes:
+            openid: OpenID Connect scope
+            email: Access to user's email
+            profile: Access to user's basic profile
+security:
+  - googleOAuth: [openid, email, profile]
